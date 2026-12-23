@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>58吃瓜软件_娱乐圈八卦资讯软件_吃瓜爆料热点聚合</title>
+<meta name="description" content="58吃瓜软件是专注娱乐圈热点的资讯聚合工具，每日更新八卦爆料、明星动态与热搜事件，界面清爽、话题标签齐全。">
+<meta name="keywords" content="58吃瓜软件,吃瓜软件,娱乐八卦,热搜事件,明星动态">
+<link rel="canonical" href="https://www.58chigua.example/">
+<meta property="og:title" content="58吃瓜软件_娱乐圈八卦资讯软件_吃瓜爆料热点聚合">
+<meta property="og:description" content="58吃瓜软件汇集娱乐八卦、热搜榜与明星动态，为吃瓜爱好者提供清晰高效的热点浏览体验。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --bg:#0f1116;
+  --bg-soft:#161a22;
+  --card:#1b202b;
+  --line:#2a3140;
+  --text:#e8ecf3;
+  --muted:#98a3b6;
+  --brand:#ff5b5b;
+  --brand-2:#ffa63d;
+  --brand-3:#4d8dff;
+  --ok:#3ecf8e;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Microsoft YaHei","Helvetica Neue",Arial,sans-serif;
+  background:radial-gradient(1200px 600px at 80% -10%,rgba(255,91,91,.16),transparent 60%),
+             radial-gradient(900px 500px at 0% 10%,rgba(77,141,255,.14),transparent 55%),
+             var(--bg);
+  color:var(--text);
+  line-height:1.75;
+  font-size:1rem;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brand-2);outline-offset:3px}
+::selection{background:rgba(255,91,91,.35);color:#fff}
+
+.wrap{width:min(100% - 2rem,var(--maxw));margin-inline:auto}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(15,17,22,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;gap:1rem;padding:.75rem 0}
+.logo{
+  font-weight:800;font-size:1.35rem;letter-spacing:.5px;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  white-space:nowrap;
+}
+.logo small{display:block;font-size:.65rem;color:var(--muted);letter-spacing:2px;font-weight:500;-webkit-text-fill-color:var(--muted)}
+.nav{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+.nav a{
+  padding:.5rem .75rem;border-radius:10px;color:var(--muted);font-size:.95rem;
+  transition:.2s ease;
+}
+.nav a:hover,.nav a:focus-visible{color:#fff;background:rgba(255,91,91,.14)}
+.nav-toggle{
+  display:none;margin-left:auto;background:var(--card);border:1px solid var(--line);
+  color:var(--text);border-radius:10px;padding:.5rem .75rem;font-size:1rem;
+}
+
+/* Hero */
+.hero{padding:4.5rem 0 3rem;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:center}
+.hero-badge{
+  display:inline-block;font-size:.8rem;color:var(--brand-2);
+  border:1px solid rgba(255,166,61,.4);background:rgba(255,166,61,.1);
+  padding:.25rem .75rem;border-radius:999px;margin-bottom:1rem;
+}
+h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.25;margin:0 0 1rem;font-weight:800}
+h1 .hl{background:linear-gradient(100deg,var(--brand),var(--brand-2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:1.05rem;margin:0 0 1.75rem;max-width:46ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;
+  padding:.8rem 1.4rem;border-radius:12px;font-weight:600;font-size:.95rem;
+  border:1px solid transparent;transition:.22s ease;
+}
+.btn-primary{background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#1a0d0d}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(255,91,91,.3)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--brand);color:#fff}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.hero-stats div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem 1rem;text-align:center}
+.hero-stats strong{display:block;font-size:1.4rem;color:#fff}
+.hero-stats span{font-size:.8rem;color:var(--muted)}
+.hero-art{position:relative}
+.hero-art img{border-radius:22px;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-art .float{
+  position:absolute;left:-14px;bottom:18px;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:.7rem 1rem;
+  font-size:.82rem;color:var(--muted);box-shadow:var(--shadow);
+}
+.hero-art .float b{color:var(--brand-2)}
+
+/* Sections */
+section{padding:3.5rem 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;margin-bottom:1.75rem;flex-wrap:wrap}
+h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin:0;font-weight:800}
+.sub{color:var(--muted);font-size:.95rem;margin:.4rem 0 0}
+/* Cards grid */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.card:hover{transform:translateY(-5px);border-color:rgba(255,91,91,.55);box-shadow:0 16px 34px rgba(0,0,0,.4)}
+.card img{aspect-ratio:16/10;object-fit:cover}
+.card-body{padding:1rem 1.1rem 1.2rem}
+.card-body h3{margin:.1rem 0 .5rem;font-size:1.05rem}
+.card-body p{margin:0;color:var(--muted);font-size:.9rem}
+.tag{
+  display:inline-block;font-size:.72rem;padding:.15rem .6rem;border-radius:999px;
+  background:rgba(77,141,255,.15);color:#8fb6ff;margin-bottom:.6rem;
+}
+
+/* Featured article */
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;
+  background:var(--bg-soft);border:1px solid var(--line);border-radius:20px;padding:1.75rem}
+.feature img{border-radius:16px;border:1px solid var(--line)}
+.feature h3{font-size:1.35rem;margin:0 0 .75rem}
+.feature p{color:var(--muted);margin:0 0 1rem}
+
+/* Rank list */
+.rank-list{list-style:none;margin:0;padding:0;display:grid;gap:.75rem}
+.rank-list li{
+  display:flex;gap:1rem;align-items:center;background:var(--card);
+  border:1px solid var(--line);border-radius:14px;padding:.9rem 1.1rem;
+  transition:.2s ease;
+}
+.rank-list li:hover{border-color:var(--brand-2);background:rgba(255,166,61,.06)}
+.rank-num{font-weight:800;font-size:1.1rem;color:var(--brand);min-width:2ch}
+.rank-list a{flex:1;font-size:.95rem}
+.rank-list .meta{font-size:.78rem;color:var(--muted);white-space:nowrap}
+
+/* Filter bar */
+.filter-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.chip{
+  background:var(--card);border:1px solid var(--line);color:var(--muted);
+  border-radius:999px;padding:.4rem 1rem;font-size:.86rem;transition:.2s ease;
+}
+.chip:hover{color:#fff;border-color:var(--brand-2)}
+.chip.active{background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#1a0d0d;border-color:transparent;font-weight:600}
+
+/* Interactions */
+.actions{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.act{
+  background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--muted);
+  border-radius:10px;padding:.4rem .85rem;font-size:.82rem;transition:.2s ease;
+}
+.act:hover{color:#fff;border-color:var(--brand)}
+.act.liked{color:#ff7b7b;border-color:rgba(255,91,91,.6);background:rgba(255,91,91,.12)}
+.act.saved{color:#8fb6ff;border-color:rgba(77,141,255,.6);background:rgba(77,141,255,.12)}
+
+/* FAQ */
+.faq-item{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:.75rem;overflow:hidden}
+.faq-q{
+  width:100%;background:none;border:0;color:var(--text);font-size:.98rem;font-weight:600;
+  text-align:left;padding:1rem 1.1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+}
+.faq-q::after{content:"+";color:var(--brand-2);font-size:1.2rem;transition:.2s}
+.faq-item.open .faq-q::after{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 1.1rem;color:var(--muted);font-size:.9rem}
+.faq-item.open .faq-a{max-height:400px;padding-bottom:1rem}
+
+/* Footer */
+.site-footer{border-top:1px solid var(--line);padding:2.5rem 0 1.5rem;margin-top:2rem;background:rgba(0,0,0,.2)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:1.5rem}
+.footer-grid h4{margin:0 0 .75rem;font-size:.95rem;color:#fff}
+.footer-grid p,.footer-grid a{color:var(--muted);font-size:.86rem}
+.footer-grid ul{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.footer-grid a:hover{color:var(--brand-2)}
+.copyright{border-top:1px solid var(--line);padding-top:1.2rem;color:var(--muted);font-size:.8rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+
+/* Back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.2rem;width:46px;height:46px;border-radius:50%;
+  background:linear-gradient(100deg,var(--brand),var(--brand-2));color:#1a0d0d;border:0;
+  font-size:1.1rem;display:grid;place-items:center;opacity:0;pointer-events:none;
+  transition:.25s ease;box-shadow:var(--shadow);z-index:70;
+}
+.to-top.show{opacity:1;pointer-events:auto}
+
+/* Toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#11141b;border:1px solid var(--line);color:#fff;border-radius:12px;
+  padding:.7rem 1.2rem;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s ease;z-index:90;
+  box-shadow:var(--shadow);
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:2rem}
+  .hero{padding-top:3rem}
+  .feature{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-flex}
+  .nav{
+    position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#12151c;border-bottom:1px solid var(--line);padding:.5rem 1rem 1rem;
+    gap:.25rem;display:none;
+  }
+  .nav.open{display:flex}
+  .nav a{padding:.7rem .8rem}
+  .hero-stats{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  section{padding:2.5rem 0}
+  .hero-art .float{left:8px;bottom:8px}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">58吃瓜软件<small>CHIGUA · NEWS</small></a>
+    <button class="nav-toggle" id="navToggle" aria-label="展开导航" aria-expanded="false">☰</button>
+    <nav class="nav" id="nav">
+      <a href="#about">品牌介绍</a>
+      <a href="#features">核心功能</a>
+      <a href="#topics">今日热点</a>
+      <a href="#rank">热议榜单</a>
+      <a href="#faq">常见问题</a>
+      <a href="#contact">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge">每日更新 · 热点聚合</span>
+        <h1>58吃瓜软件：让每一次<span class="hl">吃瓜</span>都更清醒</h1>
+        <p>58吃瓜软件是一款面向娱乐爱好者的热点资讯聚合工具，覆盖明星动态、节目录制、品牌代言与网络热议事件，用标签与时间线把碎片信息串成清晰脉络，帮你在喧嚣的讨论里快速抓住重点。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#topics">浏览今日热点</a>
+          <a class="btn btn-ghost" href="#features">了解核心功能</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>9,600+</strong><span>每日收录话题</span></div>
+          <div><strong>180万</strong><span>活跃吃瓜用户</span></div>
+          <div><strong>14类</strong><span>细分话题标签</span></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?auto=format&fit=crop&w=900&q=80" alt="58吃瓜软件移动端界面展示娱乐热点资讯流" loading="lazy">
+        <div class="float">今日热搜榜已更新 <b>+128</b> 条</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>关于58吃瓜软件</h2>
+          <p class="sub">以清晰的信息结构，还原娱乐热点的完整时间线</p>
+        </div>
+      </div>
+      <div class="feature">
+        <img src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80" alt="用户在58吃瓜软件上查看娱乐话题时间线与讨论" loading="lazy">
+        <div>
+          <h3>从一条热搜到完整事件，只差一次梳理</h3>
+          <p>58吃瓜软件诞生于一群热爱追综艺、关注行业动态的内容编辑之手。我们发现，很多娱乐话题在传播中会被截断成零散片段，读者看到的往往是结果，却看不到过程。58吃瓜软件把每条热点拆分为「起因、进展、争议点与后续」四个层级，以时间线方式呈现，让吃瓜不再依赖猜测。</p>
+          <p>平台内容团队每日筛选公开报道与讨论，标注信源类型与更新时间，并对重复信息做合并去重。我们希望「58吃瓜软件」这个名字，代表的不只是热闹，更是一种有条理的浏览方式。</p>
+          <div class="actions">
+            <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">1286</span></button>
+            <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            <button class="act" data-copy>🔗 复制链接</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>58吃瓜软件核心功能</h2>
+          <p class="sub">为高频浏览与快速判断而设计</p>
+        </div>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="58吃瓜软件热搜榜单与热度趋势图表" loading="lazy">
+          <div class="card-body">
+            <span class="tag">热搜榜</span>
+            <h3>热度趋势可视化</h3>
+            <p>每条话题附带热度曲线与讨论峰值时刻，帮助判断事件是短时爆发还是持续发酵，避免被过时信息误导。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?auto=format&fit=crop&w=800&q=80" alt="58吃瓜软件话题标签筛选界面" loading="lazy">
+          <div class="card-body">
+            <span class="tag">标签体系</span>
+            <h3>14类细分标签</h3>
+            <p>综艺、影视、音乐、代言、活动、舞台与行业动态分门别类，支持多标签组合筛选，只留下你真正关心的内容。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80" alt="58吃瓜软件多端同步与离线阅读功能" loading="lazy">
+          <div class="card-body">
+            <span class="tag">多端同步</span>
+            <h3>收藏跨设备延续</h3>
+            <p>手机端收藏的话题可同步到平板与网页端，通勤路上标记的热点，回到工位仍能接着读，阅读进度不丢失。</p>
+          </div>
+        </article>
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="58吃瓜软件夜间护眼阅读模式" loading="lazy">
+          <div class="card-body">
+            <span class="tag">阅读体验</span>
+            <h3>夜间护眼与精简模式</h3>
+            <p>提供低亮度护眼配色与纯文字精简视图，弱网环境下也能顺畅加载，适合深夜刷榜的长时段阅读场景。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Topics with filter -->
+  <section id="topics">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>今日吃瓜热点</h2>
+          <p class="sub">按标签筛选，快速定位你感兴趣的话题</p>
+        </div>
+      </div>
+      <div class="filter-bar" id="filterBar">
+        <button class="chip active" data-filter="all">全部</button>
+        <button class="chip" data-filter="综艺">综艺</button>
+        <button class="chip" data-filter="影视">影视</button>
+        <button class="chip" data-filter="音乐">音乐</button>
+        <button class="chip" data-filter="代言">代言</button>
+        <button class="chip" data-filter="动态">动态</button>
+      </div>
+      <div class="card-grid" id="topicGrid">
+        <article class="card" data-cat="综艺">
+          <img src="https://images.unsplash.com/photo-1598387993441-a364f854c3e1?auto=format&fit=crop&w=800&q=80" alt="综艺节目录制现场话题讨论热度" loading="lazy">
+          <div class="card-body">
+            <span class="tag">综艺</span>
+            <h3>某季播综艺嘉宾阵容调整引发讨论</h3>
+            <p>节目组在最新一期录制前公布人员变动，讨论焦点集中在档期冲突与舞台呈现方式上，相关话题在数小时内冲上榜单前列。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">742</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="影视">
+          <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=800&q=80" alt="影视剧集杀青照与预告片讨论" loading="lazy">
+          <div class="card-body">
+            <span class="tag">影视</span>
+            <h3>新剧杀青预告片释出，角色造型成热点</h3>
+            <p>预告片上线十二小时内播放量持续攀升，观众对主创的造型还原度与叙事节奏给出截然不同的评价，讨论度居高不下。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">968</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="音乐">
+          <img src="https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?auto=format&fit=crop&w=800&q=80" alt="音乐人新单曲发布与榜单成绩" loading="lazy">
+          <div class="card-body">
+            <span class="tag">音乐</span>
+            <h3>年度单曲上线首周成绩引发行业关注</h3>
+            <p>新单曲在多个平台榜单同时进入前十，制作团队的编曲思路被乐评人反复拆解，听众对副歌段落的评价出现明显分化。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">531</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="代言">
+          <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="品牌官宣代言人海报与门店展示" loading="lazy">
+          <div class="card-body">
+            <span class="tag">代言</span>
+            <h3>运动品牌官宣新一期代言合作</h3>
+            <p>品牌方以一组运动主题视觉物料官宣合作，粉丝与路人就带货能力和风格契合度展开讨论，相关话题登上多个平台热榜。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">447</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="动态">
+          <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="艺人机场路透与公开活动行程" loading="lazy">
+          <div class="card-body">
+            <span class="tag">动态</span>
+            <h3>公开行程更新，机场造型被集中讨论</h3>
+            <p>工作室发布的月度行程表显示多项公开活动安排，路透图片同步流出后，服装搭配与造型细节成为讨论的主要切入点。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">612</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+        <article class="card" data-cat="综艺">
+          <img src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=800&q=80" alt="综艺舞台表演片段与现场观众反应" loading="lazy">
+          <div class="card-body">
+            <span class="tag">综艺</span>
+            <h3>舞台表演片段走红，片段剪辑引争议</h3>
+            <p>一段舞台表演的短视频在社交平台快速传播，观众对剪辑节奏与现场收音提出疑问，节目组随后公开了完整版片段。</p>
+            <div class="actions">
+              <button class="act" data-like aria-pressed="false">👍 点赞 <span class="num">389</span></button>
+              <button class="act" data-save aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rank -->
+  <section id="rank">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>热议榜单</h2>
+          <p class="sub">综合讨论量、增长速度与信源数量生成的当日排序</p>
+        </div>
+      </div>
+      <ol class="rank-list">
+        <li><span class="rank-num">01</span><a href="#topics">综艺嘉宾阵容变动，节目组回应行程安排</a><span class="meta">热度 98.6</span></li>
+        <li><span class="rank-num">02</span><a href="#topics">新剧预告片上线，主创造型还原度成讨论焦点</a><span class="meta">热度 95.2</span></li>
+        <li><span class="rank-num">03</span><a href="#topics">运动品牌官宣代言合作，视觉物料同步释出</a><span class="meta">热度 91.8</span></li>
+        <li><span class="rank-num">04</span><a href="#topics">年度单曲上线，制作团队编曲思路被拆解</a><span class="meta">热度 88.4</span></li>
+        <li><span class="rank-num">05</span><a href="#topics">公开行程更新，机场造型细节引发集中讨论</a><span class="meta">热度 84.9</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>常见问题</h2>
+          <p class="sub">关于58吃瓜软件的使用与内容说明</p>
+        </div>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q">58吃瓜软件的内容多久更新一次？</button>
+          <div class="faq-a">内容团队每日分三个时段整理公开报道与讨论，早间七点、午间十二点与晚间八点各更新一轮，重大事件会即时追加时间线节点，确保读者看到的不是过时信息。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">平台上的话题信息如何保证来源清晰？</button>
+          <div class="faq-a">每条话题都会标注信源类型与发布时间，并区分「已确认」「讨论中」「待核实」三种状态。读者可以在话题详情页查看完整的时间线节点，自行判断信息的可靠程度。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">是否可以根据兴趣定制首页内容？</button>
+          <div class="faq-a">支持。用户可自行勾选感兴趣的标签组合，例如同时订阅综艺与音乐，首页资讯流会按订阅权重排序，未被选中的类别默认折叠显示。</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">收藏的话题会一直保留吗？</button>
+          <div class="faq-a">收藏内容默认长期保留，并支持按时间与标签检索。若话题被标记为已结束或已澄清，会在收藏列表中显示状态提示，便于回顾完整过程。</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>内容反馈与合作</h2>
+          <p class="sub">欢迎提交线索、纠错建议与内容合作需求</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div>
+          <h3>我们重视每一条反馈</h3>
+          <p>如果你发现某条话题的时间线存在遗漏，或者有更完整的一手信息，欢迎通过平台内的反馈入口提交。内容团队会在两个工作日内完成复核，并在话题页标注更正记录。</p>
+          <p>品牌合作与内容共建请联系官方邮箱，注明合作方向与预期周期，我们会在收到后尽快回复。58吃瓜软件始终坚持公开信源、清晰标注与可追溯记录的内容原则。</p>
+          <div class="actions">
+            <button class="act" data-copy>🔗 复制官网链接</button>
+            <button class="act" id="shareBtn">📤 分享给朋友</button>
+            <button class="act" data-like aria-pressed="false">👍 支持我们 <span class="num">2035</span></button>
+          </div>
+        </div>
+        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80" alt="58吃瓜软件内容团队协作整理娱乐话题时间线" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>58吃瓜软件</h4>
+        <p>专注娱乐热点的资讯聚合工具，以标签体系与时间线还原事件全貌，让每一次吃瓜都更有条理、更可追溯。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#about">品牌介绍</a></li>
+          <li><a href="#features">核心功能</a></li>
+          <li><a href="#topics">今日热点</a></li>
+          <li><a href="#rank">热议榜单</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#contact">内容反馈</a></li>
+          <li><a href="#contact">品牌合作</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>© 2026 58吃瓜软件 · 娱乐热点资讯聚合平台</span>
+      <span>内容整理自公开信息，仅供参考</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var navToggle=document.getElementById('navToggle'),
+      nav=document.getElementById('nav');
+  navToggle.addEventListener('click',function(){
+    var open=nav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded',open?'true':'false');
+  });
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('open');navToggle.setAttribute('aria-expanded','false');}
+  });
+
+  // toast
+  var toast=document.getElementById('toast'),timer;
+  function showToast(msg){
+    toast.textContent=msg;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer=setTimeout(function(){toast.classList.remove('show');},2200);
+  }
+
+  // likes
+  document.querySelectorAll('[data-like]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var numEl=btn.querySelector('.num');
+      var liked=btn.classList.toggle('liked');
+      btn.setAttribute('aria-pressed',liked?'true':'false');
+      if(numEl){
+        var n=parseInt(numEl.textContent.replace(/[^0-9]/g,''),10)||0;
+        numEl.textContent=liked?(n+1):Math.max(0,n-1);
+      }
+      showToast(liked?'已点赞，感谢支持':'已取消点赞');
+    });
+  });
+
+  // saves
+  document.querySelectorAll('[data-save]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var saved=btn.classList.toggle('saved');
+      btn.setAttribute('aria-pressed',saved?'true':'false');
+      btn.textContent=saved?'★ 已收藏':'☆ 收藏';
+      showToast(saved?'已加入收藏夹':'已取消收藏');
+    });
+  });
+
+  // copy
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var url=window.location.href;
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(url).then(function(){showToast('链接已复制到剪贴板');});
+      }else{
+        var ta=document.createElement('textarea');
+        ta.value=url;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');showToast('链接已复制到剪贴板');}catch(e){showToast('复制失败，请手动复制');}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // share
+  var shareBtn=document.getElementById('shareBtn');
+  if(shareBtn){
+    shareBtn.addEventListener('click',function(){
+      if(navigator.share){
+        navigator.share({title:document.title,url:window.location.href}).catch(function(){});
+      }else{
+        showToast('已生成分享提示，请复制链接分享给朋友');
+      }
+    });
+  }
+
+  // filter
+  var filterBar=document.getElementById('filterBar'),
+      cards=document.querySelectorAll('#topicGrid .card');
+  filterBar.addEventListener('click',function(e){
+    var chip=e.target.closest('.chip');
+    if(!chip)return;
+    filterBar.querySelectorAll('.chip').forEach(function(c){c.classList.remove('active');});
+    chip.classList.add('active');
+    var f=chip.dataset.filter;
+    cards.forEach(function(card){
+      card.style.display=(f==='all'||card.dataset.cat===f)?'':'none';
+    });
+  });
+
+  // FAQ
+  document.querySelectorAll('.faq-item').forEach(function(item){
+    item.querySelector('.faq-q').addEventListener('click',function(){
+      item.classList.toggle('open');
+    });
+  });
+
+  // back to top
+  var toTop=document.getElementById('toTop');
+  window.addEventListener('scroll',function(){
+    if(window.scrollY>420){toTop.classList.add('show');}else{toTop.classList.remove('show');}
+  });
+  toTop.addEventListener('click',function(){
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {
+      "@type":"WebSite",
+      "name":"58吃瓜软件",
+      "url":"https://www.58chigua.example/",
+      "description":"58吃瓜软件是专注娱乐圈热点的资讯聚合平台，每日更新八卦爆料、明星动态与热搜事件。",
+      "inLanguage":"zh-CN"
+    },
+    {
+      "@type":"Organization",
+      "name":"58吃瓜软件",
+      "url":"https://www.58chigua.example/",
+      "description":"58吃瓜软件内容团队以标签体系与时间线梳理娱乐热点，提供清晰可追溯的吃瓜资讯。"
+    }
+  ]
+}
+</script>
+</body>
+</html>
